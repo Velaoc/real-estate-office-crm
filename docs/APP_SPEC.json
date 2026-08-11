@@ -1,0 +1,76 @@
+{
+  "name": "Real Estate Office CRM",
+  "purpose": "A CRM for a small real estate office: manage contacts (buyers, sellers, agents), properties, and deals moving through a sales pipeline, with dated notes on each contact.",
+  "actors": [
+    "Office agent (signs in, manages contacts, properties, deals, and notes)",
+    "Office admin (same duties plus office-wide oversight)"
+  ],
+  "entities": [
+    {
+      "name": "Contact",
+      "relationships": [
+        "belongs to organization",
+        "has many notes",
+        "has many deals (opportunities)",
+        "has role: buyer | seller | agent"
+      ]
+    },
+    {
+      "name": "Property",
+      "relationships": [
+        "belongs to organization",
+        "has listing details (address, beds, baths, sqft, price, status)",
+        "referenced by deals"
+      ]
+    },
+    {
+      "name": "Deal (Opportunity)",
+      "relationships": [
+        "belongs to contact",
+        "belongs to property (optional)",
+        "moves through pipeline stages"
+      ]
+    },
+    {
+      "name": "Pipeline",
+      "relationships": [
+        "belongs to organization",
+        "has stages: lead, tour, offer, negotiation, closed-won, closed-lost"
+      ]
+    },
+    {
+      "name": "Note",
+      "relationships": [
+        "polymorphic, attached to contacts and other records",
+        "has author and timestamp"
+      ]
+    }
+  ],
+  "workflows": [
+    {
+      "name": "Manage contacts",
+      "description": "Add buyers, sellers, and agent colleagues with a role, contact details, and notes"
+    },
+    {
+      "name": "Manage properties",
+      "description": "List properties with address, beds/baths/sqft, listing price, and status"
+    },
+    {
+      "name": "Run deals through the pipeline",
+      "description": "Move a deal from lead to tour to offer to negotiation to closed-won/closed-lost"
+    },
+    {
+      "name": "Log notes",
+      "description": "Record dated notes on each contact"
+    },
+    {
+      "name": "See the dashboard",
+      "description": "Pipeline board with deals per stage and property stats"
+    }
+  ],
+  "modules": [
+    "crm"
+  ],
+  "integrations": [],
+  "seed_demo": "6 contacts (2 buyers, 2 sellers, 2 agent colleagues) with roles and a few notes each; 5 properties with varied statuses and listing prices; deals in every pipeline stage (lead, tour, offer, negotiation, closed-won, closed-lost)."
+}
